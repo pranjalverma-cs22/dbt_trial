@@ -1,9 +1,9 @@
 WITH exploded AS (
     SELECT
-        movieId,
+        m.movieId,
         TRIM(value) AS genre
-    FROM {{ ref('dim_movies') }},
-    LATERAL FLATTEN(input => genre_array)
+    FROM {{ ref('dim_movies') }} m,
+    LATERAL FLATTEN(input => m.genre_array)
 )
  
 SELECT
@@ -11,8 +11,10 @@ SELECT
     COUNT(DISTINCT e.movieId) AS total_movies,
     AVG(f.rating) AS avg_rating,
     COUNT(f.rating) AS total_ratings
+ 
 FROM exploded e
 JOIN {{ ref('fact_ratings') }} f
     ON e.movieId = f.movieId
+ 
 GROUP BY e.genre
 ORDER BY avg_rating DESC

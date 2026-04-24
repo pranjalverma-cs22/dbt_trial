@@ -1,0 +1,13 @@
+version: 2
+ 
+sources:
+  - name: raw
+    database: ANALYTICS_DB
+    schema: RAW
+ 
+    tables:
+      - name: movies
+      - name: ratings
+      - name: tags
+      - name: genome_scores
+      - name: genome_tags

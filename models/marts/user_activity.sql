@@ -4,7 +4,6 @@ SELECT
     AVG(rating) AS avg_rating,
     MIN(rating_time) AS first_activity,
     MAX(rating_time) AS last_activity
-FROM {{ ref('stg_ratings') }}
+FROM {{ ref('fact_ratings') }}
 GROUP BY userId
 ORDER BY total_ratings DESC
-LIMIT 100

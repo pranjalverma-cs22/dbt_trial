@@ -2,4 +2,4 @@ SELECT
     movieId,
     title,
     SPLIT(genres, '|') AS genre_array
-FROM ANALYTICS_DB.RAW.movies
+FROM {{ source('raw', 'movies') }}

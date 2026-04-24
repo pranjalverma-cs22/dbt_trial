@@ -2,5 +2,5 @@ SELECT
     userId,
     movieId,
     tag,
-    TO_TIMESTAMP(timestamp) AS tag_time
-FROM ANALYTICS_DB.RAW.tags
+    {{ convert_timestamp('timestamp') }} AS tag_time
+FROM {{ source('raw', 'tags') }}
